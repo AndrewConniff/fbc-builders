@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>FBC Delivery Hub · Team access</title>
+<style>
+:root{color-scheme:dark;--brand:#0F6CBD;--brand2:#479EF5;--ok:#6CCB5F;--bad:#FF99A4;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:#050B1A;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:0;background:#050B1A url(img/landing-hero.jpg) no-repeat 72% center/cover;background-image:image-set(url(img/landing-hero.webp) type("image/webp"),url(img/landing-hero.jpg) type("image/jpeg"));animation:breathe 8s ease-in-out infinite alternate}
+.shade{position:fixed;inset:0;z-index:0;background:linear-gradient(90deg,rgba(4,10,26,.94) 0%,rgba(4,10,26,.78) 30%,rgba(4,10,26,.2) 60%,rgba(4,10,26,0) 100%)}
+@keyframes breathe{from{filter:brightness(.9) saturate(1)}to{filter:brightness(1.1) saturate(1.18)}}
+.particles span{position:fixed;bottom:-12px;z-index:1;border-radius:50%;background:#B9E0FF;box-shadow:0 0 10px 3px rgba(80,170,255,.75);opacity:0;animation-name:rise;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.85}100%{transform:translateY(-104vh);opacity:0}}
+main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(20px,7vw,112px)}
+.card{width:min(448px,100%);padding:32px;border-radius:16px;background:rgba(9,20,44,.64);border:1px solid rgba(140,190,255,.24);box-shadow:0 24px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:border-color .4s,box-shadow .4s}
+.brand{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.emblem{width:60px;height:60px;flex:none;overflow:visible}
+.emblem .ring{transform-box:view-box;transform-origin:30px 30px;animation:spin 16s linear infinite}
+.emblem .shackle{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#9CC9FF;font-weight:600}
+h1{margin:2px 0 0;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.intro{color:rgba(255,255,255,.86);font-size:15px;line-height:1.55;margin:0 0 22px}
+label.l{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.22);border-bottom:2px solid rgba(255,255,255,.5);border-radius:6px;padding:0 4px 0 12px;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-bottom-color:var(--brand2);box-shadow:0 0 0 3px rgba(71,158,245,.28)}
+.field svg{flex:none;color:#9CC9FF}
+.field input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;letter-spacing:.06em;padding:12px 0}
+.field input::placeholder{color:rgba(255,255,255,.45);letter-spacing:.02em}
+.eye{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:4px;background:transparent;color:#cfe3ff;cursor:pointer}
+.eye:hover{background:rgba(255,255,255,.1)}
+.eye[aria-pressed="true"] .slash{display:none}
+.remember{display:flex;gap:10px;align-items:center;font-size:13px;margin:14px 0 18px;color:rgba(255,255,255,.88);cursor:pointer}
+.remember input{width:16px;height:16px;margin:0;accent-color:var(--brand2)}
+.go{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 16px;border:0;border-radius:6px;background:var(--brand);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(15,108,189,.45);transition:background .2s,transform .1s}
+.go:hover{background:#115EA3}.go:active{transform:translateY(1px)}.go:disabled{opacity:.75;cursor:progress}
+.go:focus-visible,.eye:focus-visible,.remember input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.msg{min-height:20px;margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.8)}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok);font-weight:600}
+.help{margin:20px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.72)}
+.foot{margin-top:28px;font-size:12px;color:rgba(255,255,255,.62)}
+.card.busy .emblem .ring{animation-duration:1.2s}
+.card.open{border-color:rgba(108,203,95,.7);box-shadow:0 0 0 1px rgba(108,203,95,.45),0 0 56px rgba(108,203,95,.35),0 24px 64px rgba(0,0,0,.55)}
+.card.open .emblem .shackle{transform:translateY(-5px)}
+.card.open .emblem .hex{stroke:#6CCB5F}
+.card.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.flash{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 70% 50%,rgba(140,210,255,.6),rgba(5,11,26,0) 62%);transition:opacity .9s ease}
+body.opened .flash{opacity:1}body.opened .bg{animation-duration:.9s}
+.nos{position:relative;z-index:2;margin:0;padding:12px 16px;background:#3B1A07;color:#FFD8C2;text-align:center}
+@media (max-width:760px){.bg{background-position:74% center}.shade{background:rgba(4,10,26,.8)}main{padding:28px 16px}.card{padding:24px}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.particles{display:none}}
+.particles span:nth-child(1){left:63.5%;animation-duration:8.2s;animation-delay:-9.8s;width:3px;height:3px}.particles span:nth-child(2){left:65.6%;animation-duration:7.5s;animation-delay:-7.6s;width:3px;height:3px}.particles span:nth-child(3){left:68.8%;animation-duration:7.6s;animation-delay:-1.4s;width:5px;height:3px}.particles span:nth-child(4){left:87.7%;animation-duration:8.0s;animation-delay:-3.3s;width:3px;height:5px}.particles span:nth-child(5){left:50.4%;animation-duration:8.8s;animation-delay:-8.3s;width:3px;height:4px}.particles span:nth-child(6){left:68.1%;animation-duration:11.3s;animation-delay:-8.6s;width:3px;height:3px}.particles span:nth-child(7){left:75.9%;animation-duration:12.1s;animation-delay:-5.6s;width:3px;height:3px}.particles span:nth-child(8){left:77.7%;animation-duration:11.0s;animation-delay:-8.0s;width:4px;height:5px}.particles span:nth-child(9){left:76.1%;animation-duration:10.6s;animation-delay:-4.5s;width:3px;height:3px}.particles span:nth-child(10){left:51.9%;animation-duration:9.4s;animation-delay:-7.4s;width:4px;height:5px}.particles span:nth-child(11){left:61.8%;animation-duration:14.8s;animation-delay:-1.8s;width:5px;height:3px}.particles span:nth-child(12){left:84.3%;animation-duration:8.2s;animation-delay:-7.3s;width:3px;height:3px}.particles span:nth-child(13){left:84.7%;animation-duration:11.6s;animation-delay:-13.1s;width:4px;height:4px}.particles span:nth-child(14){left:81.4%;animation-duration:11.8s;animation-delay:-8.7s;width:5px;height:3px}.particles span:nth-child(15){left:88.3%;animation-duration:14.6s;animation-delay:-7.1s;width:3px;height:3px}.particles span:nth-child(16){left:83.1%;animation-duration:9.5s;animation-delay:-8.7s;width:5px;height:4px}</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+<div class="particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="flash" aria-hidden="true"></div>
+<noscript><p class="nos">This site needs JavaScript to check the access code and open its pages.</p></noscript>
+<main>
+<section class="card" id="card" aria-labelledby="t">
+<div class="brand"><svg class="emblem" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD4FF"/><stop offset=".55" stop-color="#479EF5"/><stop offset="1" stop-color="#5B5FC7"/></linearGradient><radialGradient id="ef" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#479EF5" stop-opacity=".55"/><stop offset="1" stop-color="#0F6CBD" stop-opacity=".12"/></radialGradient></defs><circle class="ring" cx="30" cy="30" r="28.5" fill="none" stroke="url(#eg)" stroke-width="1.5" stroke-dasharray="7 5" opacity=".85"/><path class="hex" d="M30 7.5 49.5 18.75v22.5L30 52.5 10.5 41.25v-22.5z" fill="url(#ef)" stroke="url(#eg)" stroke-width="2"/><path class="shackle" d="M24 29v-4.5a6 6 0 0 1 12 0V29" fill="none" stroke="#D6ECFF" stroke-width="2.6" stroke-linecap="round"/><rect x="20.5" y="28.5" width="19" height="14" rx="3" fill="#D6ECFF"/><circle cx="30" cy="34" r="2.2" fill="#0F3D78"/><path d="M30 35v3.6" stroke="#0F3D78" stroke-width="2.2" stroke-linecap="round"/></svg><div><div class="eyebrow">Frontier AI Build Challenge</div><h1 id="t">FBC Delivery Hub</h1></div></div>
+<p class="intro">For the FBC delivery team. Every page of this hub is locked. Enter the team access code to open it.</p>
+<form id="unlock" autocomplete="off" novalidate>
+<label class="l" for="code">Access code</label>
+<div class="field"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 12 8.5-8.5M16 6.5l2.5 2.5M14 8.5l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="code" name="code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter the team code" required><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="Show the code"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+<label class="remember"><input type="checkbox" id="remember" checked>Remember on this device</label>
+<button type="submit" class="go" id="go"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Unlock the hub</span></button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</form>
+<p class="help">No code? Ask the FBC delivery lead. The code opens the pages in your browser; on a shared computer, clear Remember on this device.</p>
+</section>
+<p class="foot">FBC Delivery Hub · version 1.2 · 6 December 2026</p>
+</main>
+<script src="gate.js"></script>
+</body>
+</html>
